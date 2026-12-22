@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PythonPranks.com</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Tahoma", "Segoe UI", sans-serif;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+      /* Python-themed retro backdrop: deep navy/blue gradients */
+      background-color: #0d2137;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(255, 212, 59, 0.22), transparent 36%),
+        radial-gradient(circle at 82% 76%, rgba(55, 118, 171, 0.45), transparent 45%),
+        linear-gradient(160deg, #0b1c2e 0%, #163b63 52%, #1f4e78 100%);
+      user-select: none;
+    }
+
+    /* Subtle Python IDE grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 212, 59, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(55, 118, 171, 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Desktop Icons */
+    .desktop-icons {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 5;
+    }
+
+    .desktop-icon {
+      width: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .desktop-icon:hover {
+      background: rgba(255, 212, 59, 0.14);
+      border-color: rgba(255, 212, 59, 0.55);
+    }
+
+    .desktop-icon:active {
+      background: rgba(55, 118, 171, 0.55);
+      border-color: rgba(116, 192, 252, 0.9);
+    }
+
+    .desktop-icon span {
+      color: #ffffff;
+      font-size: 0.78rem;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .smiley-icon, .folder-icon {
+      width: 48px;
+      height: 48px;
+      filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.55));
+    }
+
+    .smiley-icon { border-radius: 50%; }
+
+    /* Windows XP Window Base */
+    .xp-window {
+      position: fixed;
+      background: #ece9d8;
+      border: 3px solid #2b5b84;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.65);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-shadow: none;
+    }
+
+    .xp-window * {
+      text-shadow: none;
+    }
+
+    #mainWindow {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      width: min(500px, 94vw);
+      max-height: calc(100vh - 50px);
+    }
+
+    #imagesWindow {
+      top: 14%;
+      left: 54%;
+      width: min(520px, 94vw);
+      max-height: calc(100vh - 70px);
+    }
+
+    #previewWindow {
+      top: 20%;
+      left: 28%;
+      width: min(440px, 90vw);
+      max-height: calc(100vh - 80px);
+    }
+
+    .xp-window.maximized {
+      top: 0 !important;
+      left: 0 !important;
+      transform: none !important;
+      width: 100vw !important;
+      height: calc(100vh - 30px) !important;
+      max-height: none !important;
+      border-radius: 0;
+    }
+
+    .xp-window.hidden { display: none; }
+
+    .xp-titlebar {
+      background: linear-gradient(180deg, #3c82bd 0%, #2b5b84 12%, #1e4566 88%, #16334d 100%);
+      color: #ffd43b;
+      padding: 6px 8px 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 0.9rem;
+      text-shadow: none;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+
+    .xp-titlebar:active { cursor: grabbing; }
+
+    .xp-title-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .xp-controls { display: flex; gap: 3px; }
+
+    .xp-btn-ctrl {
+      width: 21px;
+      height: 21px;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: linear-gradient(180deg, #4b8ec7, #255075);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .xp-btn-ctrl.close { background: linear-gradient(180deg, #f37b66, #d63217); }
+    .xp-btn-ctrl:active { filter: brightness(0.85); }
+
+    .xp-menubar {
+      background: #dfe7ef;
+      border-bottom: 1px solid #a9b8c7;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      color: #102438;
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .xp-body {
+      padding: 14px 16px;
+      color: #111;
+      background: #f4f6f9;
+      overflow-y: auto;
+      user-select: text;
+    }
+
+    .site-banner {
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 12px;
+      color: #1e4566;
+    }
+
+    /* Prank file card */
+    .prank-item {
+      background: #ffffff;
+      border: 1px solid #5c82a3;
+      border-left: 4px solid #3776ab;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chrome-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.25));
+    }
+
+    .prank-info { flex: 1; min-width: 0; }
+    .prank-info h2 {
+      font-size: 0.98rem;
+      color: #1e4566;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .fake-badge {
+      background: #fff3bf;
+      color: #8a5a00;
+      border: 1px solid #d4a017;
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    .badge-18 {
+      background: #111;
+      color: #ff4757;
+      border: 1px solid #ff4757;
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    .prank-info p {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.76rem;
+      color: #2b3a4a;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .xp-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .xp-action-btn {
+      font-family: "Tahoma", sans-serif;
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #e4ebf2 85%, #c7d4e2 100%);
+      border: 1px solid #2b5b84;
+      border-radius: 3px;
+      cursor: pointer;
+      color: #0f253a;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .xp-action-btn:hover { box-shadow: inset 0 0 0 1px #ffd43b; }
+    .xp-action-btn:active { background: #c7d4e2; }
+
+    /* Explorer Address Bar & List View for images folder */
+    .explorer-toolbar {
+      background: #edf2f7;
+      border-bottom: 1px solid #a9b8c7;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .address-box {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #7f9db9;
+      padding: 2px 6px;
+      font-family: "Tahoma", sans-serif;
+      font-size: 0.76rem;
+      color: #111;
+    }
+
+    .explorer-list-wrap {
+      background: #ffffff;
+      min-height: 220px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .explorer-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      color: #111;
+    }
+
+    .explorer-table th {
+      background: linear-gradient(180deg, #f8fafc 0%, #dfe7ef 100%);
+      border-bottom: 1px solid #a9b8c7;
+      border-right: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      text-align: left;
+      font-weight: normal;
+      color: #1e3a5f;
+      position: sticky;
+      top: 0;
+    }
+
+    .explorer-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+
+    .explorer-row { cursor: pointer; }
+    .explorer-row:hover { background: #e8f1fb; }
+
+    .file-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-thumb {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+      border: 1px solid #7f9db9;
+      background: #eee;
+      flex-shrink: 0;
+    }
+
+    .paste-hint {
+      font-size: 0.72rem;
+      color: #4a607a;
+      background: #f0f5fa;
+      border-top: 1px solid #cbd5e1;
+      padding: 6px 10px;
+    }
+
+    /* Preview window body */
+    .preview-body {
+      background: #1a2430;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 200px;
+    }
+
+    .preview-body img {
+      max-width: 100%;
+      max-height: 55vh;
+      border: 2px solid #dfe7ef;
+      background: #000;
+    }
+
+    .preview-caption {
+      color: #ffd43b;
+      font-size: 0.78rem;
+      font-family: "Consolas", monospace;
+    }
+
+    .xp-statusbar {
+      background: #dfe7ef;
+      border-top: 1px solid #a9b8c7;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      color: #283c50;
+      display: flex;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    /* Start Menu */
+    .start-menu {
+      position: fixed;
+      bottom: 30px;
+      left: 0;
+      width: 310px;
+      background: #fff;
+      border: 2px solid #2b5b84;
+      border-bottom: none;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      box-shadow: 4px -2px 16px rgba(0,0,0,0.55);
+      z-index: 30;
+      display: none;
+      overflow: hidden;
+    }
+
+    .start-menu.open { display: block; }
+
+    .start-header {
+      background: linear-gradient(180deg, #3776ab 0%, #1e4566 100%);
+      color: #ffd43b;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .start-list { padding: 6px 0; background: #f4f6f9; }
+    .start-section-title {
+      font-size: 0.7rem;
+      color: #2b5b84;
+      padding: 4px 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid #d4dde6;
+      margin-bottom: 4px;
+    }
+
+    .start-prank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      gap: 8px;
+      border-bottom: 1px solid #e6ecf2;
+    }
+
+    .start-prank-row:hover { background: #e3eef8; }
+    .start-prank-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: #111;
+      font-weight: bold;
+    }
+
+    .start-dl-btn {
+      font-family: "Tahoma", sans-serif;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      background: linear-gradient(180deg, #ffd43b 0%, #e0a800 100%);
+      color: #102438;
+      border: 1px solid #9c7400;
+      border-radius: 3px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .start-dl-btn:hover { filter: brightness(1.06); }
+
+    .start-footer {
+      background: linear-gradient(180deg, #3776ab 0%, #16334d 100%);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .start-open-win-btn {
+      font-family: "Tahoma", sans-serif;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border: 1px solid #ffd43b;
+      border-radius: 3px;
+      background: rgba(255, 212, 59, 0.16);
+      color: #ffd43b;
+      cursor: pointer;
+    }
+
+    .start-open-win-btn:hover { background: rgba(255, 212, 59, 0.3); }
+
+    /* Classic XP Taskbar */
+    .xp-taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      background: linear-gradient(180deg, #3776ab 0%, #2b5b84 35%, #16334d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      border-top: 1px solid #ffd43b;
+    }
+
+    .taskbar-left {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      gap: 4px;
+    }
+
+    .start-btn {
+      height: 100%;
+      padding: 0 16px 0 12px;
+      background: linear-gradient(180deg, #ffe066 0%, #ffd43b 50%, #d49b00 100%);
+      color: #0e2235;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 0.9rem;
+      border: none;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+      cursor: pointer;
+    }
+
+    .start-btn:hover { filter: brightness(1.06); }
+    .start-btn.active {
+      background: linear-gradient(180deg, #c48f00 0%, #ffd43b 100%);
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.45);
+    }
+
+    .taskbar-tab {
+      height: 22px;
+      padding: 0 10px;
+      background: linear-gradient(180deg, #4b8ec7 0%, #255075 100%);
+      border: 1px solid #122a40;
+      border-radius: 2px;
+      color: #fff;
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      max-width: 170px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .taskbar-tab.hidden { display: none; }
+    .taskbar-tab.active {
+      background: #173550;
+      color: #ffd43b;
+      box-shadow: inset 1px 1px 2px rgba(0,0,0,0.45);
+    }
+
+    .taskbar-clock {
+      height: 100%;
+      padding: 0 12px;
+      background: linear-gradient(180deg, #2b5b84 0%, #16334d 100%);
+      border-left: 1px solid #ffd43b;
+      color: #ffd43b;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Definitions -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <radialGradient id="smileyYellow" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ffff88"/>
+        <stop offset="45%" stop-color="#ffff00"/>
+        <stop offset="85%" stop-color="#d4d400"/>
+        <stop offset="100%" stop-color="#8f8f00"/>
+      </radialGradient>
+      <radialGradient id="smileyBlue" cx="35%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#5566ff"/>
+        <stop offset="50%" stop-color="#0000ee"/>
+        <stop offset="100%" stop-color="#000088"/>
+      </radialGradient>
+
+      <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#f26c63"/>
+        <stop offset="50%" stop-color="#db2b22"/>
+        <stop offset="100%" stop-color="#9e1711"/>
+      </linearGradient>
+      <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7fd86d"/>
+        <stop offset="55%" stop-color="#3fa636"/>
+        <stop offset="100%" stop-color="#226e1d"/>
+      </linearGradient>
+      <linearGradient id="yellowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffe766"/>
+        <stop offset="55%" stop-color="#f4c41c"/>
+        <stop offset="100%" stop-color="#c49400"/>
+      </linearGradient>
+      <radialGradient id="blueOrb" cx="40%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#8ec5ff"/>
+        <stop offset="45%" stop-color="#2d7fe0"/>
+        <stop offset="100%" stop-color="#0d4291"/>
+      </radialGradient>
+      <linearGradient id="gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.65)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Desktop Icons -->
+  <div class="desktop-icons">
+    <div class="desktop-icon" id="desktopPython" title="Open pythonpranks.exe">
+      <svg class="smiley-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="url(#smileyYellow)"/>
+        <circle cx="33" cy="36" r="8" fill="url(#smileyBlue)"/>
+        <circle cx="67" cy="36" r="8" fill="url(#smileyBlue)"/>
+        <path d="M 27 62 Q 50 84 73 62" fill="none" stroke="url(#smileyBlue)" stroke-width="11" stroke-linecap="round"/>
+      </svg>
+      <span>pythonpranks.exe</span>
+    </div>
+
+    <div class="desktop-icon" id="desktopImages" title="Open images folder">
+      <svg class="folder-icon" viewBox="0 0 64 64">
+        <path d="M6 16 L24 16 L30 22 L58 22 L58 52 C58 54.2 56.2 56 54 56 L10 56 C7.8 56 6 54.2 6 52 Z" fill="#e6b83a" stroke="#997312" stroke-width="2"/>
+        <path d="M6 24 L58 24 L58 52 C58 54.2 56.2 56 54 56 L10 56 C7.8 56 6 54.2 6 52 Z" fill="#ffd966" stroke="#b38819" stroke-width="1.5"/>
+        <rect x="6" y="24" width="52" height="5" fill="#fff2b2" opacity="0.7"/>
+      </svg>
+      <span>images</span>
+    </div>
+  </div>
+
+  <!-- Window 1: PythonPranks.com -->
+  <div class="xp-window" id="mainWindow">
+    <div class="xp-titlebar" data-win="mainWindow">
+      <div class="xp-title-left">
+        <svg width="16" height="16" viewBox="0 0 110 110">
+          <path d="M54.5 10c-22.4 0-21 9.7-21 9.7v10.1h21.4v3H25S10 31.1 10 53.5s13.1 21.6 13.1 21.6h7.8V64.7s-.4-13.1 12.9-13.1h22.2s12.5.2 12.5-12.1V19.1S80.4 10 54.5 10zm-11.9 7a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6z" fill="#74c0fc"/>
+          <path d="M55.5 98c22.4 0 21-9.7 21-9.7V78.2H55.1v-3H85s15 1.7 15-20.7-13.1-21.6-13.1-21.6h-7.8v10.4s.4 13.1-12.9 13.1H44s-12.5-.2-12.5 12.1v20.4S29.6 98 55.5 98zm11.9-7a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6z" fill="#ffd43b"/>
+        </svg>
+        <span>PythonPranks.com - C:\Python312\Pranks\</span>
+      </div>
+      <div class="xp-controls">
+        <button class="xp-btn-ctrl" data-action="min" data-target="mainWindow" title="Minimize">_</button>
+        <button class="xp-btn-ctrl" data-action="max" data-target="mainWindow" title="Maximize">□</button>
+        <button class="xp-btn-ctrl close" data-action="close" data-target="mainWindow" title="Close">×</button>
+      </div>
+    </div>
+
+    <div class="xp-menubar">
+      <span><u>F</u>ile</span>
+      <span><u>R</u>un</span>
+      <span><u>M</u>odules</span>
+      <span><u>H</u>elp</span>
+    </div>
+
+    <div class="xp-body">
+      <div class="site-banner">PythonPranks.com</div>
+
+      <div class="prank-item">
+        <svg class="chrome-icon" viewBox="0 0 100 100">
+          <path d="M50,50 L8,26 A48,48 0 0,1 92,26 Z" fill="url(#redGrad)"/>
+          <path d="M50,50 L92,26 A48,48 0 0,1 50,98 Z" fill="url(#yellowGrad)"/>
+          <path d="M50,50 L50,98 A48,48 0 0,1 8,26 Z" fill="url(#greenGrad)"/>
+          <circle cx="50" cy="50" r="23" fill="#ffffff"/>
+          <circle cx="50" cy="50" r="18.5" fill="url(#blueOrb)"/>
+          <ellipse cx="50" cy="24" rx="28" ry="13" fill="url(#gloss)"/>
+        </svg>
+        <div class="prank-info">
+          <h2>Chrome.exe <span class="fake-badge">(FAKE)</span></h2>
+          <p>opens random youtube video</p>
+          <div class="xp-actions">
+            <a href="#" class="xp-action-btn" onclick="fakeDownload('Chrome.exe (FAKE)')">Download</a>
+            <button class="xp-action-btn" onclick="alert('Disclaimer: Joke prank file. Not real Google Chrome.')">Info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prank-item">
+        <svg class="chrome-icon" viewBox="0 0 100 100">
+          <path d="M50,50 L8,26 A48,48 0 0,1 92,26 Z" fill="url(#redGrad)"/>
+          <path d="M50,50 L92,26 A48,48 0 0,1 50,98 Z" fill="url(#yellowGrad)"/>
+          <path d="M50,50 L50,98 A48,48 0 0,1 8,26 Z" fill="url(#greenGrad)"/>
+          <circle cx="50" cy="50" r="23" fill="#111"/>
+          <text x="50" y="57" text-anchor="middle" fill="#ff4757" font-size="22" font-weight="bold" font-family="Tahoma">18+</text>
+        </svg>
+        <div class="prank-info">
+          <h2>18+ Fake Chrome.exe <span class="badge-18">18+</span> <span class="fake-badge">(FAKE)</span></h2>
+          <p>opens pornhub.com and clicks a random video and plays it (18+ ONLY) (I AM NOT RESPONSIBLE FOR ANY DAMAGES)</p>
+          <div class="xp-actions">
+            <a href="#" class="xp-action-btn" onclick="fakeDownload('18+ Fake Chrome.exe')">Download</a>
+            <button class="xp-action-btn" onclick="alert('Disclaimer: 18+ ONLY prank file. Not real Google Chrome.')">Info</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prank-item">
+        <svg class="chrome-icon" viewBox="0 0 100 100">
+          <path d="M50,50 L8,26 A48,48 0 0,1 92,26 Z" fill="#1a1a1a"/>
+          <path d="M50,50 L92,26 A48,48 0 0,1 50,98 Z" fill="#f5f5f5"/>
+          <path d="M50,50 L50,98 A48,48 0 0,1 8,26 Z" fill="#b71c1c"/>
+          <circle cx="50" cy="50" r="23" fill="#ffffff"/>
+          <circle cx="50" cy="50" r="18.5" fill="#111"/>
+          <text x="50" y="56" text-anchor="middle" fill="#ffd700" font-size="18" font-weight="bold" font-family="Tahoma">MJ</text>
+        </svg>
+        <div class="prank-info">
+          <h2>Michael Jackson Chrome.exe <span class="fake-badge">(FAKE)</span></h2>
+          <p>HEE-HEE edition. Moonwalks your desktop with pure prank energy.</p>
+          <div class="xp-actions">
+            <a href="#" class="xp-action-btn" onclick="fakeDownload('Michael Jackson Chrome.exe (FAKE)')">Download</a>
+            <button class="xp-action-btn" onclick="alert('Disclaimer: Fan parody prank file. HEE-HEE! Not real Google Chrome.')">Info</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xp-statusbar">
+      <span>3 scripts ready</span>
+      <span>Disclaimer: All files are FAKE parodies</span>
+    </div>
+  </div>
+
+  <!-- Window 2: images folder (Windows Explorer list view) -->
+  <div class="xp-window hidden" id="imagesWindow">
+    <div class="xp-titlebar" data-win="imagesWindow">
+      <div class="xp-title-left">
+        <svg width="16" height="16" viewBox="0 0 64 64">
+          <path d="M6 16 L24 16 L30 22 L58 22 L58 54 L6 54 Z" fill="#e6b83a" stroke="#997312" stroke-width="2"/>
+          <path d="M6 24 L58 24 L58 54 L6 54 Z" fill="#ffd966" stroke="#b38819" stroke-width="2"/>
+        </svg>
+        <span>images</span>
+      </div>
+      <div class="xp-controls">
+        <button class="xp-btn-ctrl" data-action="min" data-target="imagesWindow" title="Minimize">_</button>
+        <button class="xp-btn-ctrl" data-action="max" data-target="imagesWindow" title="Maximize">□</button>
+        <button class="xp-btn-ctrl close" data-action="close" data-target="imagesWindow" title="Close">×</button>
+      </div>
+    </div>
+
+    <div class="xp-menubar">
+      <span><u>F</u>ile</span>
+      <span><u>E</u>dit</span>
+      <span><u>V</u>iew</span>
+      <span><u>F</u>avorites</span>
+      <span><u>H</u>elp</span>
+    </div>
+
+    <div class="explorer-toolbar">
+      <span>Address</span>
+      <div class="address-box">C:\Desktop\images</div>
+      <label class="xp-action-btn" style="cursor:pointer;">
+        Add Image
+        <input type="file" id="imageFileInput" accept="image/*" multiple style="display:none;">
+      </label>
+    </div>
+
+    <div class="explorer-list-wrap">
+      <table class="explorer-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th style="width:110px;">Type</th>
+            <th style="width:80px;">Size</th>
+          </tr>
+        </thead>
+        <tbody id="imagesListBody"></tbody>
+      </table>
+    </div>
+
+    <div class="paste-hint">
+      Tip: Press <strong>Ctrl+V</strong> / <strong>Cmd+V</strong> to paste any copied image right into this folder, or click any row to preview.
+    </div>
+
+    <div class="xp-statusbar">
+      <span id="imagesCount">4 objects</span>
+      <span>My Computer</span>
+    </div>
+  </div>
+
+  <!-- Window 3: Image Preview Popup -->
+  <div class="xp-window hidden" id="previewWindow">
+    <div class="xp-titlebar" data-win="previewWindow">
+      <div class="xp-title-left">
+        <span id="previewTitle">Windows Picture Viewer</span>
+      </div>
+      <div class="xp-controls">
+        <button class="xp-btn-ctrl close" data-action="close" data-target="previewWindow" title="Close">×</button>
+      </div>
+    </div>
+    <div class="preview-body">
+      <img id="previewImg" src="" alt="preview">
+      <div class="preview-caption" id="previewCaption"></div>
+    </div>
+  </div>
+
+  <!-- Start Menu -->
+  <div class="start-menu" id="startMenu">
+    <div class="start-header">
+      <svg width="28" height="28" viewBox="0 0 100 100" style="border-radius:50%;">
+        <circle cx="50" cy="50" r="48" fill="url(#smileyYellow)"/>
+        <circle cx="33" cy="36" r="8" fill="url(#smileyBlue)"/>
+        <circle cx="67" cy="36" r="8" fill="url(#smileyBlue)"/>
+        <path d="M 27 62 Q 50 84 73 62" fill="none" stroke="url(#smileyBlue)" stroke-width="11" stroke-linecap="round"/>
+      </svg>
+      <span>PythonPranks.com</span>
+    </div>
+    <div class="start-list">
+      <div class="start-section-title">All Pranks (FAKE)</div>
+      <div class="start-prank-row">
+        <div class="start-prank-name">Chrome.exe (FAKE)</div>
+        <a href="#" class="start-dl-btn" onclick="fakeDownload('Chrome.exe (FAKE)')">Download</a>
+      </div>
+      <div class="start-prank-row">
+        <div class="start-prank-name">18+ Fake Chrome.exe</div>
+        <a href="#" class="start-dl-btn" onclick="fakeDownload('18+ Fake Chrome.exe')">Download</a>
+      </div>
+      <div class="start-prank-row">
+        <div class="start-prank-name">Michael Jackson Chrome.exe</div>
+        <a href="#" class="start-dl-btn" onclick="fakeDownload('Michael Jackson Chrome.exe (FAKE)')">Download</a>
+      </div>
+    </div>
+    <div class="start-footer">
+      <button class="start-open-win-btn" id="openImagesFromStart">images folder</button>
+      <button class="start-open-win-btn" id="openFromStart">pythonpranks.exe</button>
+    </div>
+  </div>
+
+  <!-- Windows XP Taskbar -->
+  <div class="xp-taskbar">
+    <div class="taskbar-left">
+      <button class="start-btn" id="startBtn">start</button>
+
+      <div class="taskbar-tab active" id="tabMain">
+        <svg width="14" height="14" viewBox="0 0 110 110">
+          <path d="M54.5 10c-22.4 0-21 9.7-21 9.7v10.1h21.4v3H25S10 31.1 10 53.5s13.1 21.6 13.1 21.6h7.8V64.7s-.4-13.1 12.9-13.1h22.2s12.5.2 12.5-12.1V19.1S80.4 10 54.5 10zm-11.9 7a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6z" fill="#74c0fc"/>
+          <path d="M55.5 98c22.4 0 21-9.7 21-9.7V78.2H55.1v-3H85s15 1.7 15-20.7-13.1-21.6-13.1-21.6h-7.8v10.4s.4 13.1-12.9 13.1H44s-12.5-.2-12.5 12.1v20.4S29.6 98 55.5 98zm11.9-7a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6z" fill="#ffd43b"/>
+        </svg>
+        <span>pythonpranks.exe</span>
+      </div>
+
+      <div class="taskbar-tab hidden" id="tabImages">
+        <svg width="14" height="14" viewBox="0 0 64 64">
+          <path d="M6 16 L24 16 L30 22 L58 22 L58 54 L6 54 Z" fill="#e6b83a"/>
+          <path d="M6 24 L58 24 L58 54 L6 54 Z" fill="#ffd966"/>
+        </svg>
+        <span>images</span>
+      </div>
+    </div>
+    <div class="taskbar-clock" id="clock">12:00 PM</div>
+  </div>
+
+  <script>
+    let topZ = 15;
+
+    const windows = {
+      mainWindow: { el: document.getElementById('mainWindow'), tab: document.getElementById('tabMain') },
+      imagesWindow: { el: document.getElementById('imagesWindow'), tab: document.getElementById('tabImages') },
+      previewWindow: { el: document.getElementById('previewWindow'), tab: null }
+    };
+
+    const startBtn = document.getElementById('startBtn');
+    const startMenu = document.getElementById('startMenu');
+
+    function fakeDownload(name) {
+      alert('Replace this link with the real download URL for:\n' + name);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function focusWindow(id) {
+      topZ++;
+      windows[id].el.style.zIndex = topZ;
+      Object.keys(windows).forEach(k => {
+        if (windows[k].tab) {
+          windows[k].tab.classList.toggle('active', k === id && !windows[k].el.classList.contains('hidden'));
+        }
+      });
+    }
+
+    function openWindow(id) {
+      const w = windows[id];
+      w.el.classList.remove('hidden');
+      if (w.tab) w.tab.classList.remove('hidden');
+      focusWindow(id);
+      startMenu.classList.remove('open');
+      startBtn.classList.remove('active');
+    }
+
+    function closeWindow(id) {
+      const w = windows[id];
+      w.el.classList.add('hidden');
+      if (w.tab) w.tab.classList.add('hidden');
+    }
+
+    function minWindow(id) {
+      const w = windows[id];
+      w.el.classList.add('hidden');
+      if (w.tab) w.tab.classList.remove('active');
+    }
+
+    // Window buttons
+    document.querySelectorAll('.xp-btn-ctrl').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const action = btn.dataset.action;
+        const target = btn.dataset.target;
+        if (action === 'close') closeWindow(target);
+        if (action === 'min') minWindow(target);
+        if (action === 'max') windows[target].el.classList.toggle('maximized');
+      });
+    });
+
+    // Bring window to front on click
+    Object.keys(windows).forEach(id => {
+      windows[id].el.addEventListener('mousedown', () => focusWindow(id));
+    });
+
+    // Desktop icons & Start menu shortcuts
+    document.getElementById('desktopPython').addEventListener('click', () => openWindow('mainWindow'));
+    document.getElementById('desktopImages').addEventListener('click', () => openWindow('imagesWindow'));
+    document.getElementById('openFromStart').addEventListener('click', () => openWindow('mainWindow'));
+    document.getElementById('openImagesFromStart').addEventListener('click', () => openWindow('imagesWindow'));
+
+    // Taskbar tab toggles
+    ['mainWindow', 'imagesWindow'].forEach(id => {
+      windows[id].tab.addEventListener('click', () => {
+        if (windows[id].el.classList.contains('hidden')) {
+          openWindow(id);
+        } else {
+          minWindow(id);
+        }
+      });
+    });
+
+    // Start Menu toggle
+    startBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startMenu.classList.toggle('open');
+      startBtn.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!startMenu.contains(e.target) && e.target !== startBtn) {
+        startMenu.classList.remove('open');
+        startBtn.classList.remove('active');
+      }
+    });
+
+    // Make all XP windows draggable by their titlebar
+    document.querySelectorAll('.xp-titlebar').forEach(bar => {
+      const winId = bar.dataset.win;
+      const winEl = windows[winId].el;
+      let dragging = false, ox = 0, oy = 0;
+
+      bar.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.xp-controls') || winEl.classList.contains('maximized')) return;
+        dragging = true;
+        focusWindow(winId);
+        const rect = winEl.getBoundingClientRect();
+        winEl.style.transform = 'none';
+        winEl.style.left = rect.left + 'px';
+        winEl.style.top = rect.top + 'px';
+        ox = e.clientX - rect.left;
+        oy = e.clientY - rect.top;
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const maxX = window.innerWidth - winEl.offsetWidth;
+        const maxY = window.innerHeight - 60;
+        winEl.style.left = Math.max(0, Math.min(e.clientX - ox, maxX)) + 'px';
+        winEl.style.top = Math.max(0, Math.min(e.clientY - oy, maxY)) + 'px';
+      });
+
+      document.addEventListener('mouseup', () => { dragging = false; });
+    });
+
+    // Images Folder Data & Rendering
+    const folderImages = [
+      {
+        name: 'harambe.jpg',
+        type: 'JPEG Image',
+        size: '420 KB',
+        src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Gorille_des_plaines_de_l%27ouest_%C3%A0_l%27Espace_Zoologique.jpg/1280px-Gorille_des_plaines_de_l%27ouest_%C3%A0_l%27Espace_Zoologique.jpg'
+      },
+      {
+        name: 'doge.jpg',
+        type: 'JPEG Image',
+        size: '128 KB',
+        src: 'https://upload.wikimedia.org/wikipedia/en/5/5f/Original_Doge_meme.jpg'
+      },
+      {
+        name: 'pepe.png',
+        type: 'PNG Image',
+        size: '69 KB',
+        src: 'https://upload.wikimedia.org/wikipedia/en/thumb/6/63/Feels_good_man.jpg/220px-Feels_good_man.jpg'
+      },
+      {
+        name: 'clippy_ship.png',
+        type: 'PNG Image',
+        size: '184 KB',
+        src: 'clippy_ship.png'
+      }
+    ];
+
+    const listBody = document.getElementById('imagesListBody');
+    const imagesCount = document.getElementById('imagesCount');
+    const previewImg = document.getElementById('previewImg');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewCaption = document.getElementById('previewCaption');
+
+    function renderImagesList() {
+      listBody.innerHTML = '';
+      folderImages.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = 'explorer-row';
+        tr.innerHTML = `
+          <td>
+            <div class="file-cell">
+              <img class="file-thumb" src="${item.src}" alt="${item.name}" onerror="this.style.background='#d9e2ec'">
+              <span>${item.name}</span>
+            </div>
+          </td>
+          <td>${item.type}</td>
+          <td>${item.size}</td>
+        `;
+        tr.addEventListener('click', () => {
+          previewTitle.textContent = item.name + ' - Windows Picture Viewer';
+          previewImg.src = item.src;
+          previewCaption.textContent = item.name + ' (' + item.size + ')';
+          openWindow('previewWindow');
+        });
+        listBody.appendChild(tr);
+      });
+      imagesCount.textContent = folderImages.length + ' object' + (folderImages.length === 1 ? '' : 's');
+    }
+
+    function addImageFile(name, type, sizeBytes, dataUrl) {
+      const kb = Math.max(1, Math.round(sizeBytes / 1024));
+      folderImages.push({
+        name: name,
+        type: type || 'Image File',
+        size: kb + ' KB',
+        src: dataUrl
+      });
+      renderImagesList();
+      openWindow('imagesWindow');
+    }
+
+    // Add via file picker button
+    document.getElementById('imageFileInput').addEventListener('change', (e) => {
+      Array.from(e.target.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => addImageFile(file.name, file.type.includes('png') ? 'PNG Image' : 'Image File', file.size, ev.target.result);
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    });
+
+    // Add via Ctrl+V / Cmd+V paste anywhere on the page
+    document.addEventListener('paste', (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const blob = item.getAsFile();
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const ext = item.type.split('/')[1] || 'png';
+            const filename = 'pasted_image_' + (folderImages.length + 1) + '.' + ext;
+            addImageFile(filename, ext.toUpperCase() + ' Image', blob.size, ev.target.result);
+          };
+          reader.readAsDataURL(blob);
+        }
+      }
+    });
+
+    renderImagesList();
+  </script>
+
+</body>
+</html>
